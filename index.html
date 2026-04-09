@@ -1,0 +1,832 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Teaching Philosophy Poster</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Dancing+Script:wght@700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    min-height: 100vh;
+    padding: 20px;
+    color: #fff;
+  }
+
+  .poster {
+    max-width: 1100px;
+    margin: 0 auto;
+    background: linear-gradient(160deg, #1a1a4e 0%, #2d1b69 40%, #11998e 100%);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 0 60px rgba(100,200,255,0.3);
+    border: 2px solid rgba(255,255,255,0.15);
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: linear-gradient(90deg, #e96c1c, #f7971e, #ffd200, #21d190, #1a78c2, #9b27af);
+    background-size: 300% 100%;
+    animation: gradientShift 8s ease infinite;
+    padding: 28px 30px 18px;
+    text-align: center;
+    position: relative;
+  }
+  @keyframes gradientShift {
+    0%,100%{background-position:0% 50%} 50%{background-position:100% 50%}
+  }
+  .header h1 {
+    font-size: 2.6rem;
+    font-weight: 900;
+    color: #fff;
+    text-shadow: 2px 3px 8px rgba(0,0,0,0.5);
+    letter-spacing: 2px;
+  }
+  .header h2 {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.9);
+    font-weight: 600;
+    margin-top: 6px;
+    font-style: italic;
+  }
+  .header .quote {
+    margin-top: 10px;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.35rem;
+    color: #fff8dc;
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.4);
+  }
+
+  /* ── GRID ── */
+  .main-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: auto auto auto auto;
+    gap: 14px;
+    padding: 18px;
+  }
+
+  .card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 16px;
+    padding: 16px;
+    backdrop-filter: blur(6px);
+    transition: transform 0.3s;
+  }
+  .card:hover { transform: translateY(-4px); }
+
+  .card-title {
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .span2 { grid-column: span 2; }
+  .span3 { grid-column: span 3; }
+
+  /* ── FLAGS ── */
+  .flags-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 6px;
+  }
+  .flag {
+    width: 44px;
+    height: 30px;
+    border-radius: 5px;
+    overflow: hidden;
+    border: 1.5px solid rgba(255,255,255,0.3);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    font-size: 1.6rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,0,0,0.2);
+  }
+
+  /* ── BRIDGE SVG ── */
+  .bridge-wrap { text-align: center; }
+  .bridge-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-top: 6px;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 8px;
+  }
+  .bridge-label span:first-child { color: #ffd200; }
+  .bridge-label span:last-child  { color: #21d190; }
+
+  /* ── SCAFFOLDING LADDER ── */
+  .ladder-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .rung {
+    border-radius: 10px;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #fff;
+    transition: transform 0.2s;
+  }
+  .rung:hover { transform: translateX(5px); }
+  .rung-icon { font-size: 1.5rem; flex-shrink: 0; }
+  .rung:nth-child(1){ background: linear-gradient(90deg,#e96c1c,#f7971e); }
+  .rung:nth-child(2){ background: linear-gradient(90deg,#f7971e,#ffd200); color:#1a1a4e; }
+  .rung:nth-child(3){ background: linear-gradient(90deg,#11998e,#38ef7d); color:#1a1a4e; }
+  .rung:nth-child(4){ background: linear-gradient(90deg,#1a78c2,#56ccf2); }
+  .rung-label { font-size: 0.65rem; font-weight: 600; opacity: 0.85; display:block; }
+
+  /* ── COLLABORATION SCENE ── */
+  .collab-scene {
+    width: 100%;
+    background: rgba(255,255,255,0.05);
+    border-radius: 12px;
+    padding: 10px;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .student-card {
+    width: 80px;
+    text-align: center;
+    font-size: 0.65rem;
+    color: rgba(255,255,255,0.85);
+  }
+  .student-avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    margin: 0 auto 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    border: 3px solid rgba(255,255,255,0.3);
+  }
+  .speech-bubble {
+    background: rgba(255,255,255,0.15);
+    border-radius: 8px;
+    padding: 4px 6px;
+    font-size: 0.62rem;
+    font-style: italic;
+    margin-top: 4px;
+    position: relative;
+    font-weight: 600;
+  }
+
+  /* ── CYCLE DIAGRAM ── */
+  .cycle-outer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 6px 0;
+  }
+
+  /* ── MULTILINGUAL TEXT ── */
+  .lang-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-top: 6px;
+  }
+  .lang-item {
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-weight: 800;
+    text-align: center;
+    font-size: 0.95rem;
+  }
+  .lang-sub { font-size: 0.6rem; font-weight: 600; opacity: 0.75; display: block; }
+
+  /* ── TRANSLANGUAGING SAMPLES ── */
+  .translan-box {
+    background: rgba(255,255,255,0.06);
+    border-left: 4px solid #ffd200;
+    border-radius: 0 10px 10px 0;
+    padding: 10px 12px;
+    margin-bottom: 9px;
+    font-size: 0.77rem;
+    line-height: 1.6;
+    position: relative;
+  }
+  .translan-box .student-tag {
+    font-size: 0.6rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    opacity: 0.65;
+    margin-bottom: 3px;
+  }
+
+  /* ── ASSESSMENT PATHWAYS ── */
+  .pathways {
+    display: flex;
+    gap: 8px;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+  .pathway {
+    background: rgba(255,255,255,0.08);
+    border-radius: 50px;
+    padding: 10px 14px;
+    text-align: center;
+    font-size: 0.72rem;
+    font-weight: 700;
+    border: 2px solid;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    min-width: 80px;
+    transition: background 0.3s;
+  }
+  .pathway:hover { background: rgba(255,255,255,0.18); }
+  .pathway-icon { font-size: 1.6rem; }
+  .pathway:nth-child(1){ border-color: #ff6b6b; color: #ff6b6b; }
+  .pathway:nth-child(2){ border-color: #ffd200; color: #ffd200; }
+  .pathway:nth-child(3){ border-color: #21d190; color: #21d190; }
+  .pathway:nth-child(4){ border-color: #56ccf2; color: #56ccf2; }
+  .pathway:nth-child(5){ border-color: #e96c1c; color: #e96c1c; }
+
+ /* ── TEACHER GROWTH ── */
+
+.growth-scene {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+}
+
+.growth-steps {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  justify-content: center;
+}
+
+.step-block {
+  width: 70px;
+  display: grid;
+  grid-template-rows: 120px 60px;
+  justify-items: center;
+}
+
+.step-bar {
+  align-self: end;
+  width: 48px;
+  border-radius: 10px 10px 0 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #fff;
+  padding: 6px 4px;
+}
+
+.step-label {
+  font-size: 0.6rem;
+  text-align: center;
+  font-weight: 700;
+  opacity: 0.85;
+  max-width: 70px;
+  line-height: 1.2;
+}
+  /* ── FOOTER ── */
+  .footer {
+    background: rgba(0,0,0,0.3);
+    padding: 12px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.6);
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .footer-motto {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1rem;
+    color: #ffd200;
+  }
+
+  /* ── COLOR HELPERS ── */
+  .c-orange { color: #f7971e; }
+  .c-yellow  { color: #ffd200; }
+  .c-green   { color: #21d190; }
+  .c-blue    { color: #56ccf2; }
+  .c-pink    { color: #ff6b9d; }
+  .c-purple  { color: #c77dff; }
+
+  .dot { width:10px; height:10px; border-radius:50%; display:inline-block; }
+</style>
+</head>
+<body>
+
+<div class="poster">
+
+  <!-- ══ HEADER ══ -->
+  <div class="header">
+    <div style="font-size:2.2rem; margin-bottom:4px;">🌍 🎓 🌉</div>
+    <h1>MY TEACHING PHILOSOPHY</h1>
+    <div class="quote">"Language is the road map of a culture. It tells you where its people come from and where they are going." — Rita Mae Brown</div>
+  </div>
+
+  <!-- ══ MAIN GRID ══ -->
+  <div class="main-grid">
+
+    <!-- ══ 1. BRIDGE ══ -->
+    <div class="card" style="grid-column: span 2;">
+      <div class="card-title c-yellow">🌉 Bridge: Connecting Languages & Cultures</div>
+      <div class="bridge-wrap">
+        <svg viewBox="0 0 500 130" width="100%" height="110">
+          <!-- Sky -->
+          <defs>
+            <linearGradient id="skyGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" style="stop-color:#ffd200;stop-opacity:0.15"/>
+              <stop offset="50%" style="stop-color:#56ccf2;stop-opacity:0.1"/>
+              <stop offset="100%" style="stop-color:#21d190;stop-opacity:0.15"/>
+            </linearGradient>
+            <linearGradient id="archGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" style="stop-color:#56ccf2"/>
+              <stop offset="100%" style="stop-color:#1a78c2"/>
+            </linearGradient>
+            <linearGradient id="deckGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" style="stop-color:#e96c1c"/>
+              <stop offset="100%" style="stop-color:#c0392b"/>
+            </linearGradient>
+          </defs>
+          <rect width="500" height="130" fill="url(#skyGrad)" rx="10"/>
+
+          <!-- Water -->
+          <ellipse cx="250" cy="128" rx="220" ry="18" fill="#1a78c2" opacity="0.3"/>
+
+          <!-- Left land -->
+          <rect x="10" y="88" width="70" height="30" rx="4" fill="#e96c1c" opacity="0.7"/>
+          <text x="45" y="107" fill="#fff" font-size="9" font-weight="bold" text-anchor="middle">HOME</text>
+          <text x="45" y="118" fill="#ffd200" font-size="7" text-anchor="middle">LANGUAGE</text>
+
+          <!-- Right land -->
+          <rect x="420" y="88" width="70" height="30" rx="4" fill="#21d190" opacity="0.7"/>
+          <text x="455" y="107" fill="#fff" font-size="9" font-weight="bold" text-anchor="middle">TARGET</text>
+          <text x="455" y="118" fill="#ffd200" font-size="7" text-anchor="middle">LANGUAGE</text>
+
+          <!-- Bridge arch -->
+          <path d="M 80 90 Q 170 30 250 28 Q 330 30 420 90" stroke="url(#archGrad)" stroke-width="5" fill="none"/>
+          <path d="M 80 90 Q 170 45 250 43 Q 330 45 420 90" stroke="rgba(255,255,255,0.2)" stroke-width="2" fill="none"/>
+
+          <!-- Bridge deck -->
+          <rect x="80" y="87" width="340" height="8" rx="4" fill="url(#deckGrad)"/>
+
+          <!-- Vertical cables -->
+          <line x1="140" y1="52" x2="140" y2="87" stroke="#ffd200" stroke-width="1.5"/>
+          <line x1="180" y1="38" x2="180" y2="87" stroke="#ffd200" stroke-width="1.5"/>
+          <line x1="220" y1="31" x2="220" y2="87" stroke="#ffd200" stroke-width="1.5"/>
+          <line x1="250" y1="28" x2="250" y2="87" stroke="#ffd200" stroke-width="2"/>
+          <line x1="280" y1="31" x2="280" y2="87" stroke="#ffd200" stroke-width="1.5"/>
+          <line x1="320" y1="38" x2="320" y2="87" stroke="#ffd200" stroke-width="1.5"/>
+          <line x1="360" y1="52" x2="360" y2="87" stroke="#ffd200" stroke-width="1.5"/>
+
+          <!-- Walking figures -->
+          <text x="195" y="84" font-size="14">🚶</text>
+          <text x="238" y="84" font-size="14">👫</text>
+          <text x="278" y="84" font-size="14">🚶</text>
+
+          <!-- Center sign -->
+          <rect x="220" y="14" width="60" height="16" rx="4" fill="#9b27af" opacity="0.9"/>
+          <text x="250" y="25" fill="#fff" font-size="7.5" font-weight="bold" text-anchor="middle">TRANSLANGUAGING</text>
+
+          <!-- Stars / connections -->
+          <text x="110" y="55" font-size="10">✨</text>
+          <text x="390" y="55" font-size="10">✨</text>
+          <text x="250" y="68" font-size="9">🌐</text>
+        </svg>
+        <div class="bridge-label">
+          <span>🏡 L1 — Native Language &amp; Culture</span>
+          <span>🎯 L2 — Target Language &amp; New Culture</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ 2. FLAGS ══ -->
+    <div class="card">
+      <div class="card-title c-pink">🏳️ Diversity of Our Learners</div>
+      <div class="flags-row">
+        <div class="flag">🇲🇽</div>
+        <div class="flag">🇸🇻</div>
+        <div class="flag">🇧🇷</div>
+        <div class="flag">🇭🇳</div>
+        <div class="flag">🇵🇪</div>
+        <div class="flag">🇩🇴</div>
+        <div class="flag">🇵🇷</div>
+        <div class="flag">🇸🇦</div>
+        <div class="flag">🇺🇸</div>
+        <div class="flag">🇻🇪</div>
+        <div class="flag">🇨🇴</div>
+        <div class="flag">🇪🇨</div>
+        <div class="flag">🇨🇱</div>
+        <div class="flag">🇬🇹</div>
+        <div class="flag">🇯🇵</div>
+        <div class="flag">🇨🇷</div>
+        <div class="flag">🇳🇬</div>
+        <div class="flag">🇩🇪</div>
+      </div>
+      <p style="font-size:0.65rem; text-align:center; margin-top:8px; color:rgba(255,255,255,0.65); font-style:italic;">
+        Every flag = a story, a culture, a language, a strength 🌎
+      </p>
+    </div>
+
+    <!-- ══ 3. SCAFFOLDING LADDER ══ -->
+    <div class="card">
+      <div class="card-title c-orange">🪜 Scaffolding Ladder</div>
+      <div class="ladder-wrap">
+        <div class="rung">
+          <span class="rung-icon">🖼️</span>
+          <div>
+            <span>Visual Supports</span>
+            <span class="rung-label">Images · Realia · Graphic Organizers</span>
+          </div>
+        </div>
+        <div class="rung">
+          <span class="rung-icon">💬</span>
+          <div>
+            <span>Sentence Frames</span>
+            <span class="rung-label">"I think… because…" / "My opinion is…"</span>
+          </div>
+        </div>
+        <div class="rung">
+          <span class="rung-icon">🧑‍🏫</span>
+          <div>
+            <span>Modeling</span>
+            <span class="rung-label">Think-alouds · Demonstrations · Examples</span>
+          </div>
+        </div>
+        <div class="rung">
+          <span class="rung-icon">🤝</span>
+          <div>
+            <span>Collaboration</span>
+            <span class="rung-label">Think-Pair-Share · Group Work · Peers</span>
+          </div>
+        </div>
+      </div>
+      <div style="text-align:center; margin-top:8px; font-size:0.7rem; color:rgba(255,255,255,0.5);">
+        ⬆️ "What a child can do with help today, she can do alone tomorrow." — Vygotsky
+      </div>
+    </div>
+
+    <!-- ══ 4. STUDENTS COLLABORATING ══ -->
+    <div class="card span2">
+      <div class="card-title c-green">👥 Students Collaborating &amp; Interacting</div>
+      <div class="collab-scene">
+        <div class="student-card">
+          <div class="student-avatar" style="background:linear-gradient(135deg,#e96c1c,#ffd200);">👧🏽</div>
+          <strong>Sofia</strong><br>Mexico 🇲🇽
+          <div class="speech-bubble">¡Yo sé! The water cycle goes…</div>
+        </div>
+        <div style="display:flex;align-items:center;font-size:1.4rem;color:#ffd200;">⟷</div>
+        <div class="student-card">
+          <div class="student-avatar" style="background:linear-gradient(135deg,#21d190,#56ccf2);">👦🏻</div>
+          <strong>Aiden</strong><br>Brazil 🇧🇷
+          <div class="speech-bubble">Sim! Mais yo entiendo!</div>
+        </div>
+        <div style="display:flex;align-items:center;font-size:1.4rem;color:#ffd200;">⟷</div>
+        <div class="student-card">
+          <div class="student-avatar" style="background:linear-gradient(135deg,#9b27af,#c77dff);">👧🏿</div>
+          <strong>Amalia</strong><br>United States 🇺🇸
+          <div class="speech-bubble">I draw diagram — we explain together!</div>
+        </div>
+        <div style="display:flex;align-items:center;font-size:1.4rem;color:#ffd200;">⟷</div>
+        <div class="student-card">
+          <div class="student-avatar" style="background:linear-gradient(135deg,#1a78c2,#21d190);">👦🏽</div>
+          <strong>Carlos</strong><br>Colombia 🇨🇴
+          <div class="speech-bubble">Condensación… condensation forms clouds!</div>
+        </div>
+        <div style="display:flex;align-items:center;font-size:1.4rem;color:#ffd200;">⟷</div>
+        <div class="student-card">
+          <div class="student-avatar" style="background:linear-gradient(135deg,#ff6b9d,#ffd200);">👧🏻</div>
+          <strong>Melissa</strong><br>Mexico 🇲🇽
+          <div class="speech-bubble">Clouds make rain! Lluvia!</div>
+        </div>
+      </div>
+      <div style="background:rgba(255,255,255,0.06);border-radius:8px;padding:8px 12px;margin-top:8px;font-size:0.7rem;color:rgba(255,255,255,0.75);text-align:center;">
+        📌 <em>In My 3rd Grade Class: Think-Pair-Share &nbsp;·&nbsp;  Partner Reading &nbsp;·&nbsp; TBLT &nbsp;·&nbsp; TPR &nbsp;·&nbsp; PBL &nbsp;·&nbsp; Translanguaging</em>
+      </div>
+    </div>
+
+    <!-- ══ 5. CYCLE DIAGRAM ══ -->
+    <div class="card">
+      <div class="card-title c-blue">🔄 The Continuous Learning Cycle</div>
+      <div class="cycle-outer">
+        <svg viewBox="0 0 200 200" width="170" height="170">
+          <defs>
+            <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L8,3 z" fill="rgba(255,255,255,0.6)"/>
+            </marker>
+          </defs>
+          <!-- Outer ring -->
+          <circle cx="100" cy="100" r="90" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="18"/>
+
+          <!-- Colored arcs -->
+           <circle cx="100" cy="100" r="90" fill="none" stroke="#40E0D0" stroke-width="18" stroke-dasharray="56 510" stroke-dashoffset="0" stroke-linecap="round"/>
+          <circle cx="100" cy="100" r="90" fill="none" stroke="#f7971e" stroke-width="18" stroke-dasharray="56 510" stroke-dashoffset="0" stroke-linecap="round"/>
+          <circle cx="100" cy="100" r="90" fill="none" stroke="#ffd200" stroke-width="18" stroke-dasharray="56 510" stroke-dashoffset="-62" stroke-linecap="round"/>
+          <circle cx="100" cy="100" r="90" fill="none" stroke="#21d190" stroke-width="18" stroke-dasharray="56 510" stroke-dashoffset="-124" stroke-linecap="round"/>
+          <circle cx="100" cy="100" r="90" fill="none" stroke="#56ccf2" stroke-width="18" stroke-dasharray="56 510" stroke-dashoffset="-186" stroke-linecap="round"/>
+          <circle cx="100" cy="100" r="90" fill="none" stroke="#c77dff" stroke-width="18" stroke-dasharray="56 510" stroke-dashoffset="-248" stroke-linecap="round"/>
+          <circle cx="100" cy="100" r="90" fill="none" stroke="#ff6b9d" stroke-width="18" stroke-dasharray="52 510" stroke-dashoffset="-310" stroke-linecap="round"/>
+
+          <!-- Center -->
+          <circle cx="100" cy="100" r="48" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
+          <text x="100" y="95" fill="#ffd200" font-size="22" text-anchor="middle">🌱</text>
+          <text x="100" y="112" fill="#fff" font-size="7.5" font-weight="bold" text-anchor="middle">LIFELONG</text>
+          <text x="100" y="122" fill="#fff" font-size="7.5" font-weight="bold" text-anchor="middle">LEARNING</text>
+
+          <!-- Labels -->
+          <text x="163" y="54"  fill="#ffffff" font-size="7.5" font-weight="bold" text-anchor="middle">ENGAGE</text>
+          <text x="182" y="106" fill="#ffffff" font-size="7.5" font-weight="bold" text-anchor="middle">EXPLORE</text>
+          <text x="155" y="160" fill="#ffffff" font-size="7.5" font-weight="bold" text-anchor="middle">EXPLAIN</text>
+          <text x="62"  y="172" fill="#ffffff" font-size="7.5" font-weight="bold" text-anchor="middle">ELABORATE</text>
+          <text x="18"  y="116" fill="#ffffff" font-size="7.5" font-weight="bold" text-anchor="middle">EVALUATE</text>
+          <text x="40"  y="54"  fill="#ffffff" font-size="7.5" font-weight="bold" text-anchor="middle">REFLECT</text>
+        </svg>
+        <p style="font-size:0.65rem;color:rgba(255,255,255,0.6);text-align:center;font-style:italic;">Every lesson feeds the next. Learning is a cycle! ✨</p>
+      </div>
+    </div>
+
+    <!-- ══ 6. MULTILINGUAL TEXT ══ -->
+    <div class="card">
+      <div class="card-title c-purple">🌐 Many Languages, One Classroom</div>
+      <div class="lang-grid">
+        <div class="lang-item" style="background:linear-gradient(135deg,rgba(233,108,28,0.4),rgba(247,151,30,0.3));">
+          <span style="color:#f7971e;">¡Bienvenidos!</span>
+          <span class="lang-sub">Spanish 🇲🇽</span>
+        </div>
+        <div class="lang-item" style="background:linear-gradient(135deg,rgba(255,107,157,0.4),rgba(199,125,255,0.3));">
+          <span style="color:#ff6b9d;">Bem-vindo!</span>
+          <span class="lang-sub">Portuguese 🇧🇷</span>
+        </div>
+        <div class="lang-item" style="background:linear-gradient(135deg,rgba(33,209,144,0.4),rgba(86,204,242,0.3));">
+          <span style="color:#21d190;">Bienvenue!</span>
+          <span class="lang-sub">French 🇫🇷</span>
+        </div>
+        <div class="lang-item" style="background:linear-gradient(135deg,rgba(26,120,194,0.4),rgba(86,204,242,0.3));">
+          <span style="color:#56ccf2;">مرحباً</span>
+          <span class="lang-sub">Arabic 🇸🇦</span>
+        </div>
+        <div class="lang-item" style="background:linear-gradient(135deg,rgba(199,125,255,0.4),rgba(255,107,157,0.3));">
+          <span style="color:#c77dff;">いらっしゃいませ</span>
+          <span class="lang-sub">Japanese 🇯🇵</span>
+        </div>
+        <div class="lang-item" style="background:linear-gradient(135deg,rgba(255,210,0,0.3),rgba(233,108,28,0.3));">
+          <span style="color:#ffd200;">Willkommen!</span>
+          <span class="lang-sub">German 🇩🇪</span>
+        </div>
+        <div class="lang-item" style="background:linear-gradient(135deg,rgba(33,209,144,0.3),rgba(255,210,0,0.2));">
+          <span style="color:#38ef7d;">Benvenuti!</span>
+          <span class="lang-sub">Italian 🇮🇹</span>
+        </div>
+        <div class="lang-item" style="background:linear-gradient(135deg,rgba(86,204,242,0.3),rgba(199,125,255,0.3));">
+          <span style="color:#56ccf2;">Welcome!</span>
+          <span class="lang-sub">English 🇺🇸</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ 7. TRANSLANGUAGING SAMPLES ══ -->
+    <div class="card span2">
+      <div class="card-title c-yellow">✍️ Student Translanguaging Writing Samples</div>
+      <div class="translan-box">
+        <div class="student-tag">📝 Sofia · Grade 3 · Science Journal</div>
+        <span style="color:#ffd200;">El sol</span> heats the water and it turns into <span style="color:#56ccf2;">vapor</span>. Mi maestra says this is called <span style="color:#21d190;">evaporation</span>. Luego, <span style="color:#c77dff;">the clouds form</span> y cuando hay mucho agua, it rains — <span style="color:#ff6b9d;">¡precipitación!</span> 🌧️
+      </div>
+      <div class="translan-box" style="border-left-color:#21d190;">
+        <div class="student-tag">📝 Aiden · Grade 3 · Personal Narrative</div>
+        Me gusta <span style="color:#21d190;">brincar</span> en la tableta, <span style="color:#ffd200;">mais</span> mi mamá me permite muy poco <span style="color:#56ccf2;"> time </span>
+      </div>
+      <div class="translan-box" style="border-left-color:#c77dff;">
+        <div class="student-tag">📝 Max · Grade 3 · Personal Narrative</div>
+        My family came from<span style="color:#ff6b9d;"> Venezuela.</span> We speak Spanish at home<span style="color:#ffd200;"> En casa hablamos español.</span> At school, I speak English. My Teacher says I am <span style="color:#21d190;"> Bilingual - that is a superpower! </span> 🦸🏽
+      </div>
+      <div style="font-size:0.65rem;color:rgba(255,255,255,0.5);text-align:right;margin-top:4px;font-style:italic;">
+        💡 Translanguaging validates ALL of a student's linguistic resources
+      </div>
+    </div>
+
+    <!-- ══ 8. ASSESSMENT PATHWAYS ══ -->
+    <div class="card span3">
+      <div class="card-title c-orange">🛤️ Assessment: Every learner can show what they know</div>
+      <p style="font-size:0.75rem; color:rgba(255,255,255,0.7); margin-bottom:10px;">
+        My 3rd graders learn in many different ways. I use flexible assessment so every student, no matter their language level, has a fair way to demonstrate growth.
+        <strong style="color:#ffd200;">Every learner has a path to success.</strong>
+      </p>
+      <div class="pathways">
+        <div class="pathway">
+          <span class="pathway-icon">🎨</span>
+          <span>Visual Art</span>
+          <span style="font-size:0.58rem; font-weight:600; opacity:0.8;">Draw · Illustrate · Create</span>
+        </div>
+        <div class="pathway">
+          <span class="pathway-icon">🎤</span>
+          <span>Oral Presentation</span>
+          <span style="font-size:0.58rem; font-weight:600; opacity:0.8;">Speak · Present · Discuss</span>
+        </div>
+        <div class="pathway">
+          <span class="pathway-icon">✍️</span>
+          <span>Written Work</span>
+          <span style="font-size:0.58rem; font-weight:600; opacity:0.8;">Write · Journal · Essay</span>
+        </div>
+        <div class="pathway">
+          <span class="pathway-icon">🎭</span>
+          <span>Performance</span>
+          <span style="font-size:0.58rem; font-weight:600; opacity:0.8;">Act · Role-play · Skit</span>
+        </div>
+        <div class="pathway">
+          <span class="pathway-icon">📱</span>
+          <span>Digital Projects</span>
+          <span style="font-size:0.58rem; font-weight:600; opacity:0.8;">Video · Slides · Podcast</span>
+        </div>
+        <div class="pathway">
+          <span class="pathway-icon">📁</span>
+          <span>Portfolio</span>
+          <span style="font-size:0.58rem; font-weight:600; opacity:0.8;">Collect · Reflect · Grow</span>
+        </div>
+        <div class="pathway">
+          <span class="pathway-icon">🤝</span>
+          <span>Collaborative</span>
+          <span style="font-size:0.58rem; font-weight:600; opacity:0.8;">Group · Peer · Team</span>
+        </div>
+        <div class="pathway">
+          <span class="pathway-icon">🗺️</span>
+          <span>Concept Maps</span>
+          <span style="font-size:0.58rem; font-weight:600; opacity:0.8;">Organize · Connect · Map</span>
+        </div>
+      </div>
+      <!-- Diverging arrows visual -->
+      <div style="text-align:center;margin-top:12px;font-size:0.68rem;color:rgba(255,255,255,0.5);">
+        <div style="display:flex;align-items:center;justify-content:center;gap:6px;">
+          <span style="background:rgba(255,255,255,0.1);padding:4px 14px;border-radius:20px;font-weight:700;color:#ffd200;">🎯 ONE LEARNING GOAL</span>
+          <span>→</span>
+          <span style="color:#21d190;font-weight:700;">Many Pathways</span>
+          <span>→</span>
+          <span style="background:rgba(255,255,255,0.1);padding:4px 14px;border-radius:20px;font-weight:700;color:#56ccf2;">📊 Equitable Evidence of Learning</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ 9. TEACHER GROWTH ══ -->
+    <div class="card span2">
+      <div class="card-title c-green">👩‍🎓 My Growth as a Teacher &amp; Learner</div>
+      <div style="display:flex;gap:14px;align-items:flex-start;">
+
+        <!-- Avatar studying -->
+        <div style="text-align:center;flex-shrink:0;">
+          <svg viewBox="0 0 110 130" width="100" height="120">
+            <!-- Desk -->
+            <rect x="10" y="90" width="90" height="8" rx="3" fill="#e96c1c" opacity="0.7"/>
+            <rect x="18" y="98" width="6" height="22" rx="2" fill="#c0392b" opacity="0.6"/>
+            <rect x="86" y="98" width="6" height="22" rx="2" fill="#c0392b" opacity="0.6"/>
+            <!-- Books -->
+            <rect x="55" y="68" width="12" height="22" rx="2" fill="#56ccf2"/>
+            <rect x="68" y="65" width="12" height="25" rx="2" fill="#c77dff"/>
+            <rect x="81" y="70" width="10" height="20" rx="2" fill="#21d190"/>
+            <!-- Open book -->
+            <rect x="20" y="72" width="32" height="18" rx="3" fill="#ffd200"/>
+            <line x1="36" y1="72" x2="36" y2="90" stroke="#e96c1c" stroke-width="1.5"/>
+            <line x1="24" y1="78" x2="35" y2="78" stroke="#e96c1c" stroke-width="1" opacity="0.5"/>
+            <line x1="24" y1="83" x2="35" y2="83" stroke="#e96c1c" stroke-width="1" opacity="0.5"/>
+            <line x1="37" y1="78" x2="48" y2="78" stroke="#e96c1c" stroke-width="1" opacity="0.5"/>
+            <line x1="37" y1="83" x2="48" y2="83" stroke="#e96c1c" stroke-width="1" opacity="0.5"/>
+            <!-- Person head -->
+            <circle cx="38" cy="52" r="14" fill="#f4a261"/>
+            <!-- Hair -->
+            <ellipse cx="38" cy="40" rx="14" ry="8" fill="#6b3d14"/>
+            <rect x="24" y="40" width="28" height="6" fill="#6b3d14"/>
+            <!-- Eyes -->
+            <circle cx="33" cy="53" r="2" fill="#2d1b69"/>
+            <circle cx="43" cy="53" r="2" fill="#2d1b69"/>
+            <!-- Smile -->
+            <path d="M 33 59 Q 38 64 43 59" stroke="#2d1b69" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <!-- Graduation cap -->
+            <rect x="26" y="40" width="24" height="4" rx="1" fill="#2d1b69"/>
+            <polygon points="38,30 55,40 38,44 21,40" fill="#2d1b69"/>
+            <line x1="55" y1="40" x2="57" y2="48" stroke="#ffd200" stroke-width="2"/>
+            <circle cx="57" cy="50" r="3" fill="#ffd200"/>
+            <!-- Body -->
+            <rect x="26" y="66" width="24" height="8" rx="4" fill="#1a78c2"/>
+            <!-- Thought bubble -->
+            <circle cx="65" cy="35" r="3" fill="rgba(255,255,255,0.3)"/>
+            <circle cx="72" cy="28" r="4" fill="rgba(255,255,255,0.3)"/>
+            <circle cx="78" cy="20" r="10" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+            <text x="78" y="23" font-size="9" text-anchor="middle">🌍</text>
+          </svg>
+          <div style="font-size:0.65rem;color:#ffd200;font-weight:700;margin-top:4px;font-style:italic;">My Journey 📚</div>
+        </div>
+
+        <!-- Growth steps -->
+        <div style="flex:1;">
+          <div class="growth-steps">
+            <div class="step-block">
+              <div class="step-bar" style="height:35px;background:linear-gradient(to top,#e96c1c,#f7971e);">📖</div>
+              <div class="step-label">Undergraduate Degree</div>
+            </div>
+            <div class="step-block">
+              <div class="step-bar" style="height:55px;background:linear-gradient(to top,#ffd200,#f7971e);">🇨🇴</div>
+              <div class="step-label">Years 1-5 Educator in Colombia</div>
+            </div>
+            <div class="step-block">
+              <div class="step-bar" style="height:70px;background:linear-gradient(to top,#21d190,#ffd200);">🇺🇸</div>
+              <div class="step-label">Years 6-10 Educator in the USA</div>
+            </div>
+            <div class="step-block">
+              <div class="step-bar" style="height:90px;background:linear-gradient(to top,#56ccf2,#21d190);">👩🏽‍🎓</div>
+              <div class="step-label">TESOL Master's Degree</div>
+            </div>
+            <div class="step-block">
+              <div class="step-bar" style="height:110px;background:linear-gradient(to top,#c77dff,#56ccf2);">🤔</div>
+              <div class="step-label">Reflective Educator</div>
+            </div>
+            <div class="step-block">
+              <div class="step-bar" style="height:130px;background:linear-gradient(to top,#ff6b9d,#c77dff);">📚</div>
+              <div class="step-label">Lifelong Learner</div>
+            </div>
+          </div>
+          <div style="border-top:2px dashed rgba(255,255,255,0.2);margin-top:4px;padding-top:4px;font-size:0.62rem;color:rgba(255,255,255,0.5);text-align:center;">
+            Mi camino no está definido, pero mi determinación de seguir creciendo es inquebrantable. 🌱
+          </div>
+        </div>
+      </div>
+
+      <!-- Key beliefs -->
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;">
+        <span style="background:rgba(233,108,28,0.25);border:1px solid #e96c1c;border-radius:20px;padding:4px 10px;font-size:0.68rem;font-weight:700;color:#f7971e;">📚 Culturally Responsive</span>
+        <span style="background:rgba(33,209,144,0.2);border:1px solid #21d190;border-radius:20px;padding:4px 10px;font-size:0.68rem;font-weight:700;color:#21d190;">🌱 Growth Mindset</span>
+        <span style="background:rgba(86,204,242,0.2);border:1px solid #56ccf2;border-radius:20px;padding:4px 10px;font-size:0.68rem;font-weight:700;color:#56ccf2;">🔄 Reflective Practice</span>
+        <span style="background:rgba(199,125,255,0.2);border:1px solid #c77dff;border-radius:20px;padding:4px 10px;font-size:0.68rem;font-weight:700;color:#c77dff;">❤️ Student-Centered</span>
+        <span style="background:rgba(255,107,157,0.2);border:1px solid #ff6b9d;border-radius:20px;padding:4px 10px;font-size:0.68rem;font-weight:700;color:#ff6b9d;">🏡 Funds of Knowledge</span>
+      </div>
+    </div>
+
+    <!-- ══ CORE BELIEFS ══ -->
+    <div class="card">
+      <div class="card-title c-blue">💎 Core Beliefs</div>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:4px;">
+        <div style="display:flex;gap:8px;align-items:flex-start;">
+          <span style="font-size:1.2rem;flex-shrink:0;">💡</span>
+          <span style="font-size:0.72rem;">Every child is a capable, multilingual thinker whose full linguistic repertoire is an <strong style="color:#ffd200;">asset</strong>, not a barrier.</span>
+        </div>
+        <div style="display:flex;gap:8px;align-items:flex-start;">
+          <span style="font-size:1.2rem;flex-shrink:0;">🚸</span>
+          <span style="font-size:0.72rem;">Kids learn best when they feel<strong style="color:#21d190;"> safe, seen, and valued</strong> by creating low-anxiety, high interaction environments</span>
+        </div>
+        <div style="display:flex;gap:8px;align-items:flex-start;">
+          <span style="font-size:1.2rem;flex-shrink:0;">🫆</span>
+          <span style="font-size:0.72rem;">Culture and language are inseparable. I honor <strong style="color:#56ccf2;">identity, family, and community</strong> as foundations for learning.</span>
+        </div>
+        <div style="display:flex;gap:8px;align-items:flex-start;">
+          <span style="font-size:1.2rem;flex-shrink:0;">🔄</span>
+          <span style="font-size:0.72rem;">I am a <strong style="color:#c77dff;">co-learner</strong> in my classroom. My students teach me every day.</span>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /main-grid -->
+
+  <!-- ══ FOOTER ══ -->
+  <div class="footer">
+    <div>
+      🌍 &nbsp;<strong>My Teaching Philosophy by Karin Fuller Sandoval</strong>
+    </div>
+    <div class="footer-motto">"In my classroom, every language is a gift" 💜</div>
+    <div>
+      Inclusive &nbsp;·&nbsp; Asset-Based &nbsp;·&nbsp;  Growth Mindset
+    </div>
+  </div>
+
+</div><!-- /poster -->
+</body>
+</html>
